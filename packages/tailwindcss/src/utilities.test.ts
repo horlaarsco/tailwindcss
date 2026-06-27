@@ -6531,6 +6531,40 @@ test('scale-3d', async () => {
   expect(await run(['-scale-3d', 'scale-3d/foo'])).toEqual('')
 })
 
+test('zoom', async () => {
+  expect(await run(['zoom-50', 'zoom-2.5', 'zoom-[1.1]', 'zoom-(--value)'])).toMatchInlineSnapshot(`
+      "
+      .zoom-\\(--value\\) {
+        zoom: var(--value);
+      }
+
+      .zoom-2\\.5 {
+        zoom: 2.5%;
+      }
+
+      .zoom-50 {
+        zoom: 50%;
+      }
+
+      .zoom-\\[1\\.1\\] {
+        zoom: 1.1;
+      }
+      "
+    `)
+
+  expect(
+    await run([
+      'zoom',
+      'zoom--50',
+      '-zoom-50',
+      'zoom-unknown',
+      'zoom-50/foo',
+      'zoom-[1.1]/foo',
+      'zoom-(--value)/foo',
+    ]),
+  ).toEqual('')
+})
+
 test('scale-x', async () => {
   expect(await run(['scale-x-50', '-scale-x-50', 'scale-x-[2]'])).toMatchInlineSnapshot(`
     "
