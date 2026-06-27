@@ -1514,6 +1514,26 @@ export function createUtilities(theme: Theme) {
   ])
 
   /**
+   * @css `zoom`
+   */
+  functionalUtility('zoom', {
+    themeKeys: ['--zoom'],
+    handleBareValue: ({ value }) => {
+      let number = Number(value)
+      if (!Number.isFinite(number) || number < 0 || String(number) !== value) return null
+      return `${value}%`
+    },
+    handle: (value) => [decl('zoom', value)],
+  })
+
+  suggest('zoom', () => [
+    {
+      values: ['0', '50', '75', '90', '95', '100', '105', '110', '125', '150', '200'],
+      valueThemeKeys: ['--zoom'],
+    },
+  ])
+
+  /**
    * @css `rotate`
    *
    * `rotate-45` => `rotate: 45deg`
