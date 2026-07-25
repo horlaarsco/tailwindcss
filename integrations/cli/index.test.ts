@@ -173,6 +173,32 @@ describe.each([
   )
 
   test(
+    'production build — silent',
+    {
+      fs: {
+        'package.json': json`
+          {
+            "dependencies": {
+              "tailwindcss": "workspace:^",
+              "@tailwindcss/cli": "workspace:^"
+            }
+          }
+        `,
+        'index.css': css`
+          @import 'tailwindcss/utilities';
+          @source inline('underline');
+        `,
+      },
+    },
+    async ({ fs, exec, expect }) => {
+      let output = await exec(`${command} build --input index.css --output dist/out.css --silent`)
+
+      expect(output.trim()).toBe('')
+      await fs.expectFileToContain('dist/out.css', candidate`underline`)
+    },
+  )
+
+  test(
     'production build — (write to stdout)',
     {
       fs: {
